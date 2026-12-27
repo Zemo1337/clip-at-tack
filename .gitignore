@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated files
+/out/
+
+# Models are downloaded separately, only the generated test plate is included
+*.stl
+!/models/fit_test_plate.stl

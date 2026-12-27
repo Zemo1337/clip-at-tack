@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClipAtTack</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <script>
+    try {
+      const mode = JSON.parse(localStorage.getItem('clipgen.theme')) || 'dark';
+      const light = mode === 'light' || (mode === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+      document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    } catch { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/OrbitControls": "./vendor/three/OrbitControls.js"
+    }}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="logo.png" alt="">ClipAtTack</div>
+    <div class="cfg">
+      <select id="configSelect" aria-label="Config"></select>
+      <span id="dirty" class="dirty" hidden>unsaved</span>
+    </div>
+    <div class="actions">
+      <div class="menu">
+        <button id="newBtn" type="button">New ▾</button>
+        <div class="menu-list" id="newMenu" hidden>
+          <button type="button" data-template="clip">Clip on its own</button>
+          <button type="button" data-template="plate">Clip on a small test plate</button>
+          <button type="button" data-template="copy">Copy of the current config</button>
+        </div>
+      </div>
+      <button id="saveBtn" type="button" title="Save (Ctrl+S)">Save</button>
+      <button id="saveAsBtn" type="button">Save as…</button>
+      <span class="sep"></span>
+      <button id="themeBtn" type="button" class="theme-btn" title="Theme: dark / light / follow system">Dark</button>
+      <button id="exportBtn" type="button" class="primary">Export files</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel form-panel"><form id="form" autocomplete="off"></form></aside>
+
+    <section class="viewer" id="viewer">
+      <div id="canvasHost"></div>
+      <div class="top-stack">
+        <div class="toolbar">
+          <button type="button" id="placeBtn" title="Click a surface of the part to put the clip there">Place clip</button>
+          <label class="slider" id="centerCtl" title="Centres the whole clip on the flat face it stands on, now and whenever you place or turn it">Centre on face
+            <select id="centerMode"><option value="">off</option><option value="across">across its width</option><option value="along">along its length</option><option value="both">both ways</option></select>
+          </label>
+          <button type="button" id="turnBtn" title="Turn the clip by 90° on its surface">Turn 90°</button>
+          <label class="slider">Section
+            <select id="sectionAxis"><option value="">off</option><option>X</option><option>Y</option><option>Z</option></select>
+            <input type="range" id="sectionPos" min="0" max="1" step="0.002" value="0.5" disabled aria-label="Section position">
+          </label>
+          <button type="button" id="fitBtn">Fit</button>
+          <button type="button" id="zoomBtn">Zoom to clip</button>
+          <button type="button" id="guideBtn" title="Show what each parameter means">Parameters</button>
+        </div>
+        <div class="guide" id="guide" hidden>
+          <div class="guide-head">
+            <strong>Parameters</strong>
+            <span class="muted">click a code to find its field, or a field to highlight it here</span>
+            <button type="button" id="guideClose" class="close" title="Close" aria-label="Close">✕</button>
+          </div>
+          <div id="guideSvg"></div>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="busy" id="busy" hidden></div>
+      <div class="banner" id="banner" hidden></div>
+      <div class="hint">drag to rotate · right-drag to pan · wheel to zoom</div>
+    </section>
+
+    <aside class="panel report-panel" id="report"></aside>
+  </main>
+
+  <input type="file" id="stlFile" accept=".stl" hidden>
+  <dialog id="nameDialog">
+    <form method="dialog" id="nameForm">
+      <h3>Name of the config</h3>
+      <input id="nameInput" pattern="[A-Za-z0-9_\-]{1,64}" required placeholder="e.g. belt_clip">
+      <p class="muted">Letters, digits, - and _. Saved to configs/&lt;name&gt;.yaml</p>
+      <menu>
+        <button type="button" id="nameCancel">Cancel</button>
+        <button class="primary">OK</button>
+      </menu>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

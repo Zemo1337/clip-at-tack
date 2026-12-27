@@ -1,0 +1,24 @@
+# Quick print to try the Nano clip on the sleeve: same clip on a small plate.
+# Adjust here first, then copy object, grip and clip to nano_case.yaml.
+
+object:             # the sleeve flap only, not the whole headband
+  thickness: 2      # compressed
+  width: 30         # overlap of the flap, closed at the far end
+  radius: 92.5      # headphones worn (80 when off, 0.1 mm difference over the clip)
+  side: outside
+
+grip: firm
+material: petg
+
+clip:
+  width: 20
+  length: 20
+  thickness: 1.6    # thin, because it sits between the sleeve and the headband
+  root: 3
+  lip: 1            # 0 = no lip
+
+host:
+  stl: ../models/fit_test_plate.stl
+  point: [0, 0, 10]
+  out: [0, 1, 0]
+  along: [1, 0, 0]

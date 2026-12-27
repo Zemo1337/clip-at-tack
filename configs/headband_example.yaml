@@ -1,0 +1,15 @@
+# Example with made-up measurements: everything about the clip is worked out from
+# the headphone band and the wanted grip.
+
+object:
+  thickness: 5      # including padding
+  width: 14         # how far it reaches into the clip
+  squeeze: 0.5      # how much the padding gives
+  radius: 90        # curve of the band where it touches the case
+  side: outside     # the case sits on the outside of the band
+
+grip: medium        # light (1 N), medium (2.5 N), firm (5 N) or a number in N
+material: petg
+
+clip:
+  width: 20

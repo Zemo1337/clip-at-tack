@@ -1,0 +1,11 @@
+build123d>=0.13,<0.14
+manifold3d
+matplotlib
+networkx
+numpy
+pytest
+PyYAML>=6.0
+ruamel.yaml>=0.18
+rtree
+scipy
+trimesh

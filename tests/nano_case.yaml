@@ -1,0 +1,33 @@
+# Fixed copy for the tests, so configs/nano_case.yaml can be changed freely.
+# Clip for the Snowsky Retro Nano case, worn on a headphone band. The clip slides
+# under the sleeve flap that wraps over the band, the case stays on the outside.
+# The old clip is cut off and the new one stands on the snap tongue, pointing from
+# the open end towards the closed end.
+
+object:             # the sleeve flap only, not the whole headband
+  thickness: 2      # compressed
+  width: 30         # overlap of the flap, closed at the far end
+  radius: 92.5      # headphones worn (80 when off, 0.1 mm difference over the clip)
+  side: outside
+
+grip: firm
+material: petg
+
+clip:
+  width: 20
+  length: 20
+  thickness: 1.6    # thin, because it sits between the sleeve and the headband
+  root: 3
+  lip: 1            # 0 = no lip
+
+host:
+  stl: ../models/snowsky_retro_nano_case.stl
+  point: [70.5, 95.75, 28.8]
+  out: [0, 1, 0]
+  along: [1, 0, 0]
+  print_up: [0, 0, 1]
+  remove:
+    - {name: old clip, min: [60, 95.75, -5], max: [120, 110, 65]}
+  keepout:          # the tongue must be able to lift, so stay off the fixed wall
+    - {name: fixed wall below the snap tongue, min: [60, 90, -5], max: [120, 110, 16.05]}
+    - {name: fixed wall above the snap tongue, min: [60, 90, 41.55], max: [120, 110, 65]}

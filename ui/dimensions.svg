@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="dg-title">
+  <title id="dg-title">Clip parameters: side view and view from the tip</title>
+  <style>
+    svg {
+      --dg-bg: #ffffff; --dg-text: #202020; --dg-muted: #6e6b62; --dg-dim: #8a6d00; --dg-on: #d9480f;
+      --dg-adapter: #c9cac7; --dg-face: #dddedb; --dg-stroke: #4a4a4a; --dg-prong: #3a3a3a; --dg-rail: #ffd300;
+      --dg-rail-stroke: #8a6d00; --dg-desk: #e6d3b3; --dg-desk-stroke: #b39468; --dg-device: #7a776e; --dg-window: #2b2b2b;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --dg-bg: #202020; --dg-text: #edece7; --dg-muted: #9b998f; --dg-dim: #ffd300; --dg-on: #ff9f43;
+        --dg-adapter: #6a6b69; --dg-face: #555654; --dg-stroke: #b9b8b2; --dg-prong: #f2f1ec; --dg-rail: #ffd300;
+        --dg-rail-stroke: #8a6d00; --dg-desk: #5e4d38; --dg-desk-stroke: #8a7253; --dg-device: #9b998f; --dg-window: #111111;
+      }
+    }
+    svg { --dg-ink: #202020; --dg-held: #4a86e8; }
+    svg .bg { fill: var(--dg-bg); }
+    svg .title { fill: var(--dg-text); font-size: 20px; font-weight: 650; }
+    svg .note { fill: var(--dg-muted); font-size: 16px; }
+    svg .lbl { fill: var(--dg-muted); font-size: 16px; }
+    svg .desk { fill: var(--dg-desk); stroke: var(--dg-desk-stroke); stroke-width: 1; }
+    svg .face { fill: var(--dg-face); stroke: var(--dg-stroke); stroke-width: 1.2; }
+    svg .dim .dl, .dim .dl1 { stroke: var(--dg-dim); stroke-width: 1.2; fill: none; }
+    svg .dim .dl { marker-start: url(#dg-arrow); marker-end: url(#dg-arrow); }
+    svg .dim .dl1 { marker-end: url(#dg-arrow); }
+    svg .dim .ext { stroke: var(--dg-dim); stroke-width: 0.8; opacity: .75; }
+    svg .dim .dt { fill: var(--dg-dim); font-size: 20px; font-weight: 700; }
+    svg .dim.on .dl, .dim.on .dl1 { stroke: var(--dg-on); stroke-width: 2.2; }
+    svg .dim.on .dl { marker-start: url(#dg-arrow-on); marker-end: url(#dg-arrow-on); }
+    svg .dim.on .dl1 { marker-end: url(#dg-arrow-on); }
+    svg .dim.on .ext { stroke: var(--dg-on); opacity: 1; stroke-width: 1.2; }
+    svg .dim.on .dt { fill: var(--dg-on); font-size: 24px; }
+    svg .leg .code { fill: var(--dg-dim); font-size: 19px; font-weight: 700; }
+    svg .leg .desc { fill: var(--dg-text); font-size: 18px; }
+    svg .leg.on .code, .leg.on .desc { fill: var(--dg-on); }
+    svg .ah { fill: var(--dg-dim); }
+    svg .ah-on { fill: var(--dg-on); }
+    svg .ah-text { fill: var(--dg-text); }
+    svg .clip { fill: var(--dg-rail); stroke: var(--dg-rail-stroke); stroke-width: 1.2; }
+    svg .held { fill: var(--dg-held); fill-opacity: .3; stroke: var(--dg-held); stroke-width: 1.4; }
+    svg .dot { fill: var(--dg-dim); }
+    svg .dim.on .dot { fill: var(--dg-on); }
+    svg .dim[data-dim=A] .dl { stroke: var(--dg-ink); }
+    svg .leg { cursor: pointer; }
+  </style>
+  <defs>
+    <marker id="dg-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="ah" d="M0,1 L10,5 L0,9 z"/></marker>
+    <marker id="dg-arrow-on" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="ah-on" d="M0,1 L10,5 L0,9 z"/></marker>
+    <marker id="dg-arrow-text" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="ah-text" d="M0,1 L10,5 L0,9 z"/></marker>
+  </defs>
+  <rect class="bg" width="1000" height="560"/>
+  <text class="title" x="40" y="28">Side view</text>
+  <text class="title" x="640" y="28">View from the tip</text>
+
+  <!-- side view -->
+  <rect class="desk" x="40" y="250" width="520" height="64"/>
+  <text class="lbl" x="548" y="306" text-anchor="end">part</text>
+  <rect class="held" x="158" y="176" width="250" height="74"/>
+  <text class="lbl" x="322" y="242">held object</text>
+  <path class="clip" d="M110,262 V164 Q110,142 132,142 H484 Q490,142 490,148 V182 L474,198 H440 L412,170 H170 Q158,170 158,182 V262 Z"/>
+  <g class="dim" data-dim="L"><path class="ext" d="M110,138 V84 M490,138 V84"/><path class="dl" d="M110,90 H490"/><text class="dt" x="300" y="84" text-anchor="middle">L</text></g>
+  <g class="dim" data-dim="B"><path class="ext" d="M110,138 V112 M158,138 V112"/><path class="dl" d="M110,118 H158"/><text class="dt" x="134" y="112" text-anchor="middle">B</text></g>
+  <g class="dim" data-dim="A"><path class="dl" d="M240,142 V170"/><text class="dt" x="247" y="163" style="fill:var(--dg-ink)">A</text></g>
+  <g class="dim" data-dim="F"><path class="dl1" d="M400,106 V139"/><text class="dt" x="408" y="122">F</text></g>
+  <g class="dim" data-dim="G"><path class="dl" d="M190,250 V170"/><text class="dt" x="197" y="214">G</text></g>
+  <g class="dim" data-dim="T"><path class="dl" d="M250,250 V176"/><text class="dt" x="257" y="214">T</text></g>
+  <g class="dim" data-dim="Q"><path class="ext" stroke-dasharray="4 3" d="M280,190 H346"/><path class="dl1" d="M312,170 V189"/><text class="dt" x="312" y="212" text-anchor="middle">Q</text></g>
+  <g class="dim" data-dim="H"><path class="ext" d="M414,170 H526 M476,198 H526"/><path class="dl" d="M520,170 V198"/><text class="dt" x="530" y="191">H</text></g>
+  <g class="dim" data-dim="E"><path class="ext" d="M440,200 V224 M490,184 V224"/><path class="dl" d="M440,218 H490"/><text class="dt" x="465" y="241" text-anchor="middle">E</text></g>
+  <g class="dim" data-dim="D"><path class="ext" d="M158,264 V290 M408,252 V290"/><path class="dl" d="M158,284 H408"/><text class="dt" x="283" y="307" text-anchor="middle">D</text></g>
+  <g class="dim" data-dim="O"><path class="ext" d="M66,250 H110 M84,262 H110"/><path class="dl1" d="M94,284 V263"/><path class="dl1" d="M94,228 V249"/><text class="dt" x="94" y="306" text-anchor="middle">O</text></g>
+  <g class="dim" data-dim="P"><circle class="dot" cx="110" cy="250" r="5"/><path class="ext" d="M107,246 L72,206"/><text class="dt" x="66" y="203" text-anchor="middle">P</text></g>
+  <g class="dim" data-dim="V"><path class="dl1" d="M40,240 V180"/><text class="dt" x="40" y="172" text-anchor="middle">V</text></g>
+  <g class="dim" data-dim="K"><path class="dl1" d="M120,336 H200"/><text class="dt" x="208" y="343">K</text></g>
+
+  <!-- view from the tip -->
+  <rect class="desk" x="640" y="250" width="300" height="64"/>
+  <path class="face" d="M720,185 H860 V250 H720 Z"/>
+  <path class="held" d="M660,223.3 A330,330 0 0 0 920,223.3 L901.9,181 A284,284 0 0 1 678.1,181 Z"/>
+  <path class="clip" d="M720,191.1 A280,280 0 0 0 860,191.1 V162.1 A252,252 0 0 1 720,162.1 Z"/>
+  <g class="dim" data-dim="W"><path class="ext" d="M720,158 V124 M860,158 V124"/><path class="dl" d="M720,130 H860"/><text class="dt" x="790" y="124" text-anchor="middle">W</text></g>
+  <g class="dim" data-dim="R"><path class="dl1" d="M850.5,82.6 L905,229.3"/><text class="dt" x="862" y="80">R</text></g>
+  <g class="dim" data-dim="C"><path class="ext" d="M640,252 V290 M940,252 V290"/><path class="dl" d="M640,284 H940"/><text class="dt" x="790" y="307" text-anchor="middle">C</text></g>
+  <g class="dim" data-dim="U"><path class="dl1" d="M640,336 H720"/><text class="dt" x="728" y="343">U</text></g>
+  <text class="note" x="750" y="342">strongest: up along the clip width</text>
+  <text class="note" x="640" y="50">part outside of the curve</text>
+
+  <g class="leg" data-dim="T"><rect x="34" y="367" width="318" height="28" fill="transparent"/><text class="code" x="40" y="388">T</text><text class="desc" x="66" y="388">Thickness of the object</text></g>
+  <g class="leg" data-dim="D"><rect x="34" y="396" width="318" height="28" fill="transparent"/><text class="code" x="40" y="417">D</text><text class="desc" x="66" y="417">Reach into the clip</text></g>
+  <g class="leg" data-dim="Q"><rect x="34" y="425" width="318" height="28" fill="transparent"/><text class="code" x="40" y="446">Q</text><text class="desc" x="66" y="446">Gives by (compresses)</text></g>
+  <g class="leg" data-dim="R"><rect x="34" y="454" width="318" height="28" fill="transparent"/><text class="code" x="40" y="475">R</text><text class="desc" x="66" y="475">Curve radius</text></g>
+  <g class="leg" data-dim="C"><rect x="34" y="483" width="318" height="28" fill="transparent"/><text class="code" x="40" y="504">C</text><text class="desc" x="66" y="504">Contact width of the part</text></g>
+  <g class="leg" data-dim="F"><rect x="34" y="512" width="318" height="28" fill="transparent"/><text class="code" x="40" y="533">F</text><text class="desc" x="66" y="533">Grip force</text></g>
+  <g class="leg" data-dim="W"><rect x="354" y="367" width="318" height="28" fill="transparent"/><text class="code" x="360" y="388">W</text><text class="desc" x="386" y="388">Width</text></g>
+  <g class="leg" data-dim="L"><rect x="354" y="396" width="318" height="28" fill="transparent"/><text class="code" x="360" y="417">L</text><text class="desc" x="386" y="417">Length</text></g>
+  <g class="leg" data-dim="A"><rect x="354" y="425" width="318" height="28" fill="transparent"/><text class="code" x="360" y="446">A</text><text class="desc" x="386" y="446">Wall (arm)</text></g>
+  <g class="leg" data-dim="G"><rect x="354" y="454" width="318" height="28" fill="transparent"/><text class="code" x="360" y="475">G</text><text class="desc" x="386" y="475">Gap</text></g>
+  <g class="leg" data-dim="B"><rect x="354" y="483" width="318" height="28" fill="transparent"/><text class="code" x="360" y="504">B</text><text class="desc" x="386" y="504">Web (closed end)</text></g>
+  <g class="leg" data-dim="H"><rect x="354" y="512" width="318" height="28" fill="transparent"/><text class="code" x="360" y="533">H</text><text class="desc" x="386" y="533">Lip height</text></g>
+  <g class="leg" data-dim="E"><rect x="674" y="367" width="318" height="28" fill="transparent"/><text class="code" x="680" y="388">E</text><text class="desc" x="706" y="388">Lip length</text></g>
+  <g class="leg" data-dim="P"><rect x="674" y="396" width="318" height="28" fill="transparent"/><text class="code" x="680" y="417">P</text><text class="desc" x="706" y="417">Position on the part</text></g>
+  <g class="leg" data-dim="V"><rect x="674" y="425" width="318" height="28" fill="transparent"/><text class="code" x="680" y="446">V</text><text class="desc" x="706" y="446">Direction away from surface</text></g>
+  <g class="leg" data-dim="K"><rect x="674" y="454" width="318" height="28" fill="transparent"/><text class="code" x="680" y="475">K</text><text class="desc" x="706" y="475">Direction towards tip</text></g>
+  <g class="leg" data-dim="U"><rect x="674" y="483" width="318" height="28" fill="transparent"/><text class="code" x="680" y="504">U</text><text class="desc" x="706" y="504">Print up</text></g>
+  <g class="leg" data-dim="O"><rect x="674" y="512" width="318" height="28" fill="transparent"/><text class="code" x="680" y="533">O</text><text class="desc" x="706" y="533">Overlap into the part</text></g>
+</svg>
